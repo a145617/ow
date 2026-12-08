@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つなぐるみ 予約注文</title>
+<meta name="description" content="着せ替え式のぬいぐるみキーホルダー「つなぐるみ」の予約注文サイト。出身国、言語、好きなもの、交流のきっかけを表すパーツを選んで予約できます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Dela+Gothic+One&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 全ての絵が共有する定義 -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="pendant"><path d="M424 518Q541 530 658 518C652 606 612 652 566 684Q541 702 516 684C470 652 430 606 424 518z"/></clipPath>
+    <radialGradient id="blush"><stop offset="0" stop-color="#ff9f8c" stop-opacity=".62"/><stop offset="1" stop-color="#ff9f8c" stop-opacity="0"/></radialGradient>
+    <filter id="felt" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".22 .3" numOctaves="3" seed="4" result="n"/>
+      <feColorMatrix in="n" values="0 0 0 0 .36  0 0 0 0 .22  0 0 0 0 .16  .5 0 0 0 -.17" result="t"/>
+      <feComposite in="t" in2="SourceAlpha" operator="in" result="c"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="c"/></feMerge>
+    </filter>
+  </defs>
+</svg>
+
+<header class="top wrap">
+  <a class="brand" href="#build"><img src="assets/wordmark.svg" alt="Tsunagurumi" width="620" height="89"></a>
+  <nav aria-label="メニュー / Menu">
+    <a href="#build"><span class="ja" lang="ja">パーツを選ぶ</span><span class="en" lang="en">Choose parts</span></a>
+    <a href="#read"><span class="ja" lang="ja">パーツの意味</span><span class="en" lang="en">What parts mean</span></a>
+    <a href="#about"><span class="ja" lang="ja">プロジェクト</span><span class="en" lang="en">The project</span></a>
+  </nav>
+  <button id="lang" class="langbtn" type="button"><span class="ja" lang="en">English</span><span class="en" lang="ja">日本語</span></button>
+</header>
+
+<main>
+  <section id="build" class="build wrap">
+    <div class="stage">
+      <h1><span class="ja" lang="ja">着せ替えぬいぐるみの<br>予約注文</span><span class="en" lang="en">Preorder your<br>dress-up plush</span></h1>
+      <p class="lead"><span class="ja" lang="ja">バッグにつけるキーホルダー「つなぐるみ」。付け替えパーツで、出身国、言語、好きなもの、交流のきっかけを見せられます。</span><span class="en" lang="en">Tsunagurumi is a plush keychain for your bag. Swappable parts show where you come from, your languages, what you love and how you’d like to connect.</span></p>
+      <div class="plush" id="plush" role="img"></div>
+      <p class="caption" id="caption" aria-live="polite"></p>
+    </div>
+
+    <div class="card picker">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="panel" role="tabpanel" id="panel" tabindex="-1"></div>
+      <div class="pickerfoot">
+        <p id="count"></p>
+        <button class="btn" type="button" id="next"></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="order">
+    <div class="wrap">
+      <h2 class="block"><span class="ja" lang="ja">予約内容</span><span class="en" lang="en">Your preorder</span></h2>
+      <form id="form" class="ordergrid" novalidate>
+        <div class="card list">
+          <fieldset class="kind">
+            <legend><span class="ja" lang="ja">何を予約しますか</span><span class="en" lang="en">What would you like?</span></legend>
+            <label><input type="radio" name="kind" value="set" id="kind-set" checked> <span class="ja" lang="ja">ぬいぐるみ本体とパーツ</span><span class="en" lang="en">Plush and parts</span></label>
+            <label><input type="radio" name="kind" value="parts" id="kind-parts"> <span class="ja" lang="ja">パーツだけ（本体は持っている）</span><span class="en" lang="en">Parts only (I have the plush)</span></label>
+          </fieldset>
+          <div id="items"></div>
+        </div>
+
+        <div class="card details">
+          <h3><span class="ja" lang="ja">連絡先</span><span class="en" lang="en">Contact details</span></h3>
+          <div class="field">
+            <label for="name"><span class="ja" lang="ja">お名前（必須）</span><span class="en" lang="en">Name (required)</span></label>
+            <input id="name" name="name" autocomplete="name" maxlength="80" required aria-describedby="name-err">
+            <p class="err" id="name-err"></p>
+          </div>
+          <div class="field">
+            <label for="email"><span class="ja" lang="ja">メールアドレス（必須）</span><span class="en" lang="en">Email (required)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-err">
+            <p class="err" id="email-err"></p>
+          </div>
+          <div class="field">
+            <label for="note"><span class="ja" lang="ja">パーツの希望や質問（任意）</span><span class="en" lang="en">Requests or questions (optional)</span></label>
+            <textarea id="note" name="note" rows="3" maxlength="500"></textarea>
+          </div>
+          <p class="err" id="order-err" role="alert"></p>
+          <button class="btn wide" type="submit"><span class="ja" lang="ja">予約内容を確認する</span><span class="en" lang="en">Review preorder</span></button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="read" class="read">
+    <div class="wrap">
+      <h2><span class="ja" lang="ja">パーツを見れば、話しかけるきっかけが見つかる</span><span class="en" lang="en">Read the parts, find something to talk about</span></h2>
+      <div class="meanings" id="meanings"></div>
+    </div>
+  </section>
+
+  <section id="about" class="about wrap">
+    <div>
+      <h2 class="block"><span class="ja" lang="ja">キャンパスの観察から生まれました</span><span class="en" lang="en">It began by watching our campus</span></h2>
+      <p><span class="ja" lang="ja">「つなぐるみ」は「つなぐ」と「ぬいぐるみ」を合わせた名前です。教室や食堂、共有スペースで学生同士の交流の様子を観察し、留学生と日本人学生が話しかけるきっかけを日常のキャンパスに増やしたいと考えました。</span><span class="en" lang="en">The name joins <i>tsunagu</i>, “to connect”, and <i>nuigurumi</i>, “plush toy”. We observed how students interact in classrooms, cafeterias and common spaces, and wanted to create more everyday chances for them to start conversations.</span></p>
+      <p><span class="ja" lang="ja">事前アンケートでは、回答した大学生13人全員が、異なる文化的背景を持つ学生と交流する機会をもっとほしいと答えました。</span><span class="en" lang="en">In our pilot survey, all 13 university students who answered wanted more opportunities to interact with students from different cultural backgrounds.</span></p>
+    </div>
+    <figure>
+      <div class="crowd" id="crowd" aria-hidden="true"></div>
+      <figcaption><span class="ja" lang="ja">13人中12人が、このようなキーホルダーで趣味や興味を共有することに関心を示しました。</span><span class="en" lang="en">12 of the 13 were interested in using a keychain like this to share their hobbies and interests.</span></figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <img src="assets/wordmark.svg" alt="Tsunagurumi" width="620" height="89">
+  <p><span class="ja" lang="ja">Tsunagurumi Project は大学のワークショップから生まれた学生プロジェクトです。</span><span class="en" lang="en">Tsunagurumi Project is a student project that grew out of a university workshop.</span></p>
+  <a class="btn" href="#build"><span class="ja" lang="ja">パーツを選ぶ</span><span class="en" lang="en">Choose parts</span></a>
+</footer>
+
+<!-- スマートフォン用：選んでいる間も見える着せ替え結果 -->
+<div class="dock" id="dock">
+  <div id="mini" aria-hidden="true"></div>
+  <p id="dockcount"></p>
+  <a class="btn" href="#order"><span class="ja" lang="ja">予約内容へ</span><span class="en" lang="en">Preorder</span></a>
+</div>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div id="dialog-body"></div>
+</dialog>
+
+<noscript><p class="wrap">このページの利用には JavaScript が必要です。 / This page needs JavaScript.</p></noscript>
+<script src="js/parts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
